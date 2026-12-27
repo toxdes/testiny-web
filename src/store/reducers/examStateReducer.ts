@@ -22,23 +22,20 @@ export default (state: ExamState, action: GenericAction): ExamState => {
             activeSectionIndex: action.payload.index,
           };
         case "question": {
-          if (
-            state.answers[action.payload.index].status ===
-            AnswerStatus.NOT_VISITED
-          ) {
-            let newAns = [...state.answers];
-            newAns[action.payload.index].status = AnswerStatus.NOT_ANSWERED;
-            return {
-              ...state,
-              answers: newAns,
-              activeQuestionIndex: action.payload.index,
-              activeAnswer: state.answers[action.payload.index],
+          const { index } = action.payload;
+          let answers = state.answers;
+          if (answers[index].status === AnswerStatus.NOT_VISITED) {
+            answers = [...answers];
+            answers[index] = {
+              ...answers[index],
+              status: AnswerStatus.NOT_ANSWERED,
             };
           }
           return {
             ...state,
-            activeQuestionIndex: action.payload.index,
-            activeAnswer: state.answers[action.payload.index],
+            answers,
+            activeQuestionIndex: index,
+            activeAnswer: answers[index],
           };
         }
         default: {
