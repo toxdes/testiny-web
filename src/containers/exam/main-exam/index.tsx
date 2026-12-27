@@ -164,13 +164,13 @@ export default function MainExam() {
     dispatch(setActive("question", next));
   };
 
-  // this function is called when the radioButton is clicked, or when the value is entered in the textfield of NAT questions
+  // this function is called when an MCQ choice is toggled, or when the value is entered in the textfield of NAT questions
   const onAnswer = (newAnswer: number | number[] | undefined) => {
     // for now, MSQs are not implemented, so we'd just return
     if (Array.isArray(newAnswer)) return;
     if (
       data.questions[activeSectionIndex][activeQuestionIndex].type === "mcq" &&
-      (activeAnswer.answer === newAnswer || newAnswer === 6969420)
+      activeAnswer.answer === newAnswer
     ) {
       onClearResponse();
       return;

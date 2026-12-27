@@ -3,8 +3,7 @@ import {
   Text,
   HFlex,
   VFlex,
-  RadioGroup,
-  Radio,
+  Checkbox,
   Input,
   IconButton,
 } from "../../../../components";
@@ -19,31 +18,21 @@ interface ChoicesProps {
   onAnswer: (answer: number | undefined) => void;
 }
 function Choices({ choices, onAnswer, answer }: ChoicesProps) {
-  // TODO: Clicking on the same radio button choice should de-select the option
-  // @body `onChange` is not triggered on clicking the same radioOption twice. So, clicking does not have any effect whatsoever while doing so.
   return (
-    <RadioGroup
-      fontFamily={"serif"}
-      display="flex"
-      flexDirection="column"
-      m="4"
-      mr="auto"
-      onChange={(e) => {
-        onAnswer(Number(e));
-      }}
-      value={answer ? Number(answer) : 6969420}
-    >
-      {/*dummy radio button for invalid value 6969420, so we can deselect the answer when user clicks on any option twice*/}
-      <Radio value={6969420} size="md" key={"invalid-hidden"} display="none" />
-      {choices &&
-        choices.map((each, i) => {
-          return (
-            <Radio value={i + 1} size="md" key={each} my="4">
-              {each}
-            </Radio>
-          );
-        })}
-    </RadioGroup>
+    <VFlex align="stretch" fontFamily="serif" m="4" mr="auto">
+      {choices?.map((choice, index) => (
+        <Checkbox
+          key={index}
+          size="md"
+          my="4"
+          isChecked={Number(answer) === index + 1}
+          onChange={() => onAnswer(index + 1)}
+          sx={{ ".chakra-checkbox__control": { borderRadius: "full" } }}
+        >
+          {choice}
+        </Checkbox>
+      ))}
+    </VFlex>
   );
 }
 
